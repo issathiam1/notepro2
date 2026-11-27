@@ -3,48 +3,38 @@
 {% block title %}Mes professeurs{% endblock %}
 
 {% block body %}
-    <h1>Mes professeurs</h1>
+    <div class="container">
+        <h1>Mes professeurs</h1>
 
-    {% for message in app.flashes('success') %}
-        <div class="alert alert-success">{{ message }}</div>
-    {% endfor %}
-
-    <table class="table">
-        <thead>
-        <tr>
-            <th>Nom</th>
-            <th>Matière(s)</th>
-            <th>Email</th>
-            <th>Contacter</th>
-        </tr>
-        </thead>
-        <tbody>
-        {% for prof in professors %}
+        <table class="table">
+            <thead>
             <tr>
-                <td>{{ prof.name }}</td>
-                <td>
-                    {% if prof.subjects is defined %}
-                        {% for subject in prof.subjects %}
-                            {{ subject.label }}{% if not loop.last %}, {% endif %}
-                        {% endfor %}
-                    {% elseif prof.subject is defined and prof.subject %}
-                        {{ prof.subject.label }}
-                    {% endif %}
-                </td>
-                <td>{{ prof.email }}</td>
-                <td>
-                    <form method="post" action="{{ path('app_student_contact_prof', {'id': prof.id}) }}">
-                        <input type="text" name="sujet" placeholder="Sujet" required class="form-control form-control-sm mb-1">
-                        <textarea name="message" placeholder="Votre message..." required class="form-control form-control-sm mb-1"></textarea>
-                        <button type="submit" class="btn btn-sm btn-primary">Envoyer</button>
-                    </form>
-                </td>
+                <th scope="col">Nom</th>
+                <th scope="col">Matière(s)</th>
+                <th scope="col">Email</th>
             </tr>
-        {% else %}
-            <tr>
-                <td colspan="4">Aucun professeur trouvé.</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+            {% for prof in professors %}
+                <tr>
+                    <td>{{ prof.name }}</td>
+                    <td>
+                        {% if prof.subjects is defined %}
+                            {% for subject in prof.subjects %}
+                                {{ subject.label }}{% if not loop.last %}, {% endif %}
+                            {% endfor %}
+                        {% elseif prof.subject is defined and prof.subject %}
+                            {{ prof.subject.label }}
+                        {% endif %}
+                    </td>
+                    <td><a href="mailto:{{ prof.email }}">{{ prof.email }}</a></td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="3">Aucun professeur trouvé pour votre classe.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock %}

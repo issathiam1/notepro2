@@ -12,6 +12,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/etudiant')]
 class StudentController extends AbstractController
@@ -23,6 +24,16 @@ class StudentController extends AbstractController
             'students' => $studentRepository->findAll(),
         ]);
     }
+
+
+
+
+
+
+
+
+
+
 
     #[Route('/new', name: 'app_student_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response
@@ -64,7 +75,7 @@ class StudentController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_student_show', methods: ['GET'])]
+    #[Route('/{id}', name: 'app_student_show', methods: ['GET'], requirements: ['id' => '\d+'])]
     public function show(Student $student): Response
     {
         return $this->render('student/show.html.twig', [
@@ -72,7 +83,7 @@ class StudentController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'app_student_edit', methods: ['GET', 'POST'])]
+    #[Route('/{id}/edit', name: 'app_student_edit', methods: ['GET', 'POST'], requirements: ['id' => '\d+'])]
     public function edit(Request $request, Student $student, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(StudentType::class, $student);
@@ -91,7 +102,7 @@ class StudentController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_student_delete', methods: ['POST'])]
+    #[Route('/{id}', name: 'app_student_delete', methods: ['POST'], requirements: ['id' => '\d+'])]
     public function delete(Request $request, Student $student, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete'.$student->getId(), $request->request->get('_token'))) {
@@ -102,7 +113,7 @@ class StudentController extends AbstractController
         return $this->redirectToRoute('app_student_index', [], Response::HTTP_SEE_OTHER);
     }
 
-    #[Route('/{id}/notes', name: 'app_student_notes', methods: ['GET', 'POST'])]
+    #[Route('/{id}/notes', name: 'app_student_notes', methods: ['GET', 'POST'], requirements: ['id' => '\d+'])]
     public function notes(Student $student, EntityManagerInterface $entityManager): Response
     {
 
