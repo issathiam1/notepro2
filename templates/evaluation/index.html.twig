@@ -7,13 +7,15 @@
 
     <table class="table">
         <thead>
-            <tr>
-                <th>Id</th>
-                <th>Date</th>
-                <th>Label</th>
-                <th>Bareme</th>
-                <th>actions</th>
-            </tr>
+        <tr>
+            <th>Id</th>
+            <th>Date</th>
+            <th>Label</th>
+            <th>Catégorie</th>
+            <th>Bareme</th>
+            <th>Moyenne</th>
+            <th>actions</th>
+        </tr>
         </thead>
         <tbody>
         {% for evaluation in evaluations %}
@@ -21,7 +23,9 @@
                 <td>{{ evaluation.id }}</td>
                 <td>{{ evaluation.date ? evaluation.date|date('Y-m-d H:i:s') : '' }}</td>
                 <td>{{ evaluation.label }}</td>
+                <td>{{ evaluation.category ? evaluation.category.label : 'Aucune' }}</td>
                 <td>{{ evaluation.bareme }}</td>
+                <td>{{ evaluation.moyenne is not null ? evaluation.moyenne ~ ' / ' ~ evaluation.bareme : 'Non notée' }}</td>
                 <td>
                     <a href="{{ path('app_evaluation_show', {'id': evaluation.id}) }}">show</a>
                     <a href="{{ path('app_evaluation_edit', {'id': evaluation.id}) }}">edit</a>
@@ -29,7 +33,7 @@
             </tr>
         {% else %}
             <tr>
-                <td colspan="5">no records found</td>
+                <td colspan="7">no records found</td>
             </tr>
         {% endfor %}
         </tbody>

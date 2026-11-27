@@ -5,6 +5,11 @@
 {% block body %}
     <h1>Notes de {{ app.user.name }}</h1>
 
+    <p>
+        <strong>Moyenne générale :</strong>
+        {{ student.moyenneGenerale is not null ? student.moyenneGenerale ~ ' / 20' : 'Aucune note' }}
+    </p>
+
     <table class="table">
         <thead>
         <tr>
@@ -15,11 +20,11 @@
         </thead>
         <tbody>
         {% for gr in student.grades %}
-        <tr>
-            <td>{{ gr.evaluation.label }}</td>
-            <td>{{ gr.grade }}</td>
-            <td>{{ gr.evaluation.bareme }}</td>
-        </tr>
+            <tr>
+                <td>{{ gr.evaluation.label }}</td>
+                <td>{{ gr.grade }}</td>
+                <td>{{ gr.evaluation.bareme }}</td>
+            </tr>
         {% endfor %}
         </tbody>
     </table>

@@ -2,6 +2,7 @@
 
 namespace App\Form;
 
+use App\Entity\Category;
 use App\Entity\ClassLevel;
 use App\Entity\Evaluation;
 use App\Entity\Professor;
@@ -60,6 +61,14 @@ class EvaluationType extends AbstractType
                 'query_builder' => function(ClassLevelRepository $er) use($prof){
                     return $er->findByProfessor($prof);
                 },
+            ])
+
+            ->add('category', EntityType::class, [
+                'class' => Category::class,
+                'choice_label' => 'label',
+                'placeholder' => 'Choisir une catégorie',
+                'label' => 'Catégorie',
+                'required' => false,
             ])
         ;
     }

@@ -74,4 +74,23 @@ class Student extends User
         }
         return null;
     }
+
+    public function getMoyenneGenerale(): ?float
+    {
+        $total = 0;
+        $nbNotes = 0;
+
+        foreach ($this->grades as $grade) {
+            if (!$grade->isAbsent() && $grade->getValeur() !== null) {
+                $bareme = $grade->getEvaluation()->getBareme();
+                if ($bareme > 0) {
+                    $total += ($grade->getValeur() / $bareme) * 20;
+                    $nbNotes++;
+                }
+            }
+        }
+
+        return $nbNotes > 0 ? round($total / $nbNotes, 2) : null;
+    }
+
 }

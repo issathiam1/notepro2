@@ -8,6 +8,7 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
+
 #[ORM\Entity(repositoryClass: EvaluationRepository::class)]
 class Evaluation
 {
@@ -39,6 +40,9 @@ class Evaluation
 
     #[ORM\OneToMany(mappedBy: 'evaluation', targetEntity: Grade::class, orphanRemoval: true)]
     private Collection $grades;
+
+    #[ORM\ManyToOne(inversedBy: 'evaluations')]
+    private ?Category $category = null;
 
     public function __construct()
     {
@@ -161,4 +165,57 @@ class Evaluation
         }
         return null;
     }
+
+
+    public function getMoyenne(): ?float
+    {
+        $somme = 0;
+        $nbPresents = 0;
+
+        foreach ($this->grades as $grade) {
+            if (!$grade->isAbsent() && $grade->getValeur() !== null) {
+                $somme += $grade->getValeur();
+                $nbPresents++;
+            }
+        }
+
+        return $nbPresents > 0 ? round($somme / $nbPresents, 2) : null;
+    }
+
+    public function getCategory(): ?Category
+    {
+        return $this->category;
+    }
+
+    public function setCategory(?Category $category): static
+    {
+        $this->category = $category;
+
+        return $this;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
