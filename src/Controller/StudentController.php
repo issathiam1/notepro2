@@ -112,4 +112,22 @@ class StudentController extends AbstractController
 
         ]);
     }
+
+
+    #[Route('/mes-profs', name: 'app_student_profs')]
+    #[IsGranted('ROLE_STUDENT')]
+    public function mesProfs(): Response
+    {
+        /** @var Student $student */
+        $student = $this->getUser();
+
+        $classLevel = $student->getClassLevel();
+        $professors = $classLevel ? $classLevel->getProfessors() : [];
+
+        return $this->render('student/mes_profs.html.twig', [
+            'professors' => $professors,
+        ]);
+    }
+
+
 }
