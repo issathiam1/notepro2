@@ -173,8 +173,8 @@ class Evaluation
         $nbPresents = 0;
 
         foreach ($this->grades as $grade) {
-            if (!$grade->isAbsent() && $grade->getValeur() !== null) {
-                $somme += $grade->getValeur();
+            if ($grade->isPresent() && $grade->getGrade() !== null) {
+                $somme += (float) $grade->getGrade();
                 $nbPresents++;
             }
         }

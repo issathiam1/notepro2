@@ -81,13 +81,34 @@ class Student extends User
         $nbNotes = 0;
 
         foreach ($this->grades as $grade) {
-            if (!$grade->isAbsent() && $grade->getValeur() !== null) {
+            if ($grade->isPresent() && $grade->getGrade() !== null) {
                 $bareme = $grade->getEvaluation()->getBareme();
                 if ($bareme > 0) {
-                    $total += ($grade->getValeur() / $bareme) * 20;
+                    $total += ((float) $grade->getGrade() / $bareme) * 20;
                     $nbNotes++;
                 }
             }
+        }
+
+        return $nbNotes > 0 ? round($total / $nbNotes, 2) : null;
+    }
+
+    public function getAverageBySubject(Subject $subject): ?float
+    {
+        $total = 0;
+        $nbNotes = 0;
+
+        foreach ($this->grades as $grade) {
+            $evaluation = $grade->getEvaluation();
+            if ($evaluation === null || $evaluation->getSubject() !== $subject) {
+                continue;
+            }
+            $bareme = $evaluation->getBareme();
+            if ($grade->getGrade() === null || $bareme <= 0) {
+                continue;
+            }
+            $total += ((float) $grade->getGrade() / $bareme) * 20;
+            $nbNotes++;
         }
 
         return $nbNotes > 0 ? round($total / $nbNotes, 2) : null;
